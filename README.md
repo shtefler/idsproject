@@ -5,70 +5,62 @@
 
 ## Project Overview
 
-This project analyzes **51,707 Airbnb listings across 10 European cities** to investigate which characteristics influence accommodation prices and guest satisfaction.
+This project uses **51,707 Airbnb observations from 10 European cities** to study how listing characteristics relate to accommodation prices and guest satisfaction.
 
 ### Research Objectives
 
-1. **Price Prediction:** Identify factors affecting Airbnb prices and develop regression models to predict accommodation costs.
-2. **Guest Satisfaction:** Investigate which listing characteristics influence guest satisfaction and develop classification models to predict whether a listing receives a satisfaction score of at least 95.
+1. **Price prediction:** Identify the main price predictors and compare regression models for predicting accommodation costs.
+2. **Guest satisfaction:** Identify features associated with guest satisfaction and compare classifiers for predicting whether a listing receives a score of at least 95 out of 100.
 
 ## Dataset
 
-The dataset contains information about Airbnb listings, including:
+The dataset includes accommodation prices, room types, guest satisfaction and cleanliness ratings, host characteristics, distances to the city centre and metro, nearby attractions and restaurants, and city-level economic and safety indicators. Prices are in euros for two guests staying two nights.
 
-- Accommodation prices and room types
-- Guest satisfaction and cleanliness ratings
-- Location and distance to the city centre
-- Nearby restaurants and attractions
-- Host characteristics
-- City-level economic and safety indicators
+The original Airbnb observations come from Kristóf Gyódi and Łukasz Nawaro’s [dataset on Zenodo](https://doi.org/10.5281/zenodo.4446043).
 
-**Dataset:** `airbnb_combined.csv`
+## Repository Contents
 
-The original Airbnb data come from Kristóf Gyódi and Łukasz Nawaro’s
-[dataset on Zenodo](https://doi.org/10.5281/zenodo.4446043).
+| File | Description |
+|---|---|
+| `Goal1_final.ipynb` | Price prediction, regression model comparison, and analysis of price predictors. |
+| `2nd_goal.ipynb` | Guest satisfaction classification, ROC curves, and comparison with and without cleanliness ratings. |
+| `airbnb_combined.csv` | Combined dataset for the 10 European cities. |
+| `README.md` | Project overview, results, and instructions for running the analysis. |
 
 ## Machine Learning Models
 
-### Regression
-- Ridge Regression
-- Decision Tree
-- K-Nearest Neighbors
-- Random Forest
-- Gradient Boosting
+Training and test sets were split by location to keep observations from the same location together.
 
-**Evaluation metrics:** RMSE and R²
-
-### Classification
-- Decision Tree
-- Random Forest
-- K-Nearest Neighbors
-- Support Vector Machine (SVM)
-
-**Evaluation metrics:** Accuracy and ROC-AUC
+| Task | Models compared | Evaluation metrics |
+|---|---|---|
+| Price prediction | Ridge Regression, Decision Tree, K-Nearest Neighbors, Random Forest, Gradient Boosting | RMSE on log prices, R², median absolute percentage error |
+| Guest satisfaction | Decision Tree, Random Forest, K-Nearest Neighbors, Linear SVM | Accuracy, precision, recall, ROC-AUC |
 
 ## Key Results
 
-- Gradient Boosting achieved an R² of 0.758 and a median absolute percentage error of 16.6%. City and room type were the most important price predictors.
-- The linear SVM achieved the highest test ROC-AUC (0.863) among the four classifiers, with 78.7% accuracy and 84.0% recall.
-- Cleanliness had the strongest correlation with overall guest satisfaction (Pearson r ≈ 0.71).
+- **Price prediction.** Gradient Boosting achieved an R² of 0.758 and a median absolute percentage error of 16.6%. City and room type were the most important price predictors.
+- **Guest satisfaction.** Linear SVM achieved the highest test ROC-AUC (0.873) among the four classifiers, with 80.01% accuracy and 84.20% recall.
+- **Cleanliness.** Cleanliness had the strongest correlation with overall guest satisfaction (Pearson r ≈ 0.71). Removing it reduced ROC-AUC by about 0.10 for all four classifiers. Linear SVM still ranked first, with a ROC-AUC of 0.766.
 
+## How to Reproduce
 
-
-##  How to Reproduce
-
-1. Clone the repository:
+1. Clone the repository and enter the project directory:
 
    ```bash
    git clone https://github.com/shtefler/idsproject.git
+   cd idsproject
    ```
 
-2. Install the required Python libraries:
+2. Install the required Python packages:
 
    ```bash
    pip install pandas numpy matplotlib seaborn scikit-learn jupyter
    ```
 
-3. Open the Jupyter Notebook.
+3. Start Jupyter Notebook:
 
-4. Run all cells in order to reproduce the analysis and results.
+   ```bash
+   jupyter notebook
+   ```
+
+4. Open `Goal1_final.ipynb` for price prediction or `2nd_goal.ipynb` for guest satisfaction classification. Run all cells in the selected notebook from top to bottom.
