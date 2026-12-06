@@ -50,7 +50,6 @@ Training and test sets were split by location to keep observations from the same
 
 - **Price prediction.** Gradient Boosting achieved an R² of 0.758 and a median absolute percentage error of 16.6%. City and room type were the most important price predictors.
 - **Guest satisfaction.** Linear SVM achieved the highest test ROC-AUC (0.873) among the four classifiers, with 80.01% accuracy and 84.20% recall.
-- **Cleanliness.** Cleanliness had the strongest correlation with overall guest satisfaction (Pearson r ≈ 0.71). Removing it reduced ROC-AUC by about 0.10 for all four classifiers. Linear SVM still ranked first, with a ROC-AUC of 0.766.
 
 ## How to Reproduce
 
