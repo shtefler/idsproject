@@ -14,9 +14,19 @@ This project uses **51,707 Airbnb observations from 10 European cities** to stud
 
 ## Dataset
 
-The dataset includes accommodation prices, room types, guest satisfaction and cleanliness ratings, host characteristics, distances to the city centre and metro, nearby attractions and restaurants, and city-level economic and safety indicators. Prices are in euros for two guests staying two nights.
+The dataset contains information about Airbnb listings, including:
 
-The original Airbnb observations come from Kristóf Gyódi and Łukasz Nawaro’s [dataset on Zenodo](https://doi.org/10.5281/zenodo.4446043).
+- Accommodation prices and room types
+- Guest satisfaction and cleanliness ratings
+- Location and distance to the city centre
+- Nearby restaurants and attractions
+- Host characteristics
+- City-level economic and safety indicators
+
+**Dataset:** airbnb_combined.csv
+
+The original Airbnb data come from Kristóf Gyódi and Łukasz Nawaro’s
+[dataset on Zenodo](https://doi.org/10.5281/zenodo.4446043).
 
 ## Repository Contents
 
