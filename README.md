@@ -25,6 +25,9 @@ The dataset contains information about Airbnb listings, including:
 
 **Dataset:** `airbnb_combined.csv`
 
+The original Airbnb data come from Kristóf Gyódi and Łukasz Nawaro’s
+[dataset on Zenodo](https://doi.org/10.5281/zenodo.4446043).
+
 ## Machine Learning Models
 
 ### Regression
@@ -44,6 +47,12 @@ The dataset contains information about Airbnb listings, including:
 
 **Evaluation metrics:** Accuracy and ROC-AUC
 
+## Key Results
+
+- Gradient Boosting achieved an R² of 0.758 and a median absolute percentage error of 16.6%. City and room type were the most important price predictors.
+- The linear SVM achieved the highest test ROC-AUC (0.863) among the four classifiers, with 78.7% accuracy and 84.0% recall.
+- Cleanliness had the strongest correlation with overall guest satisfaction (Pearson r ≈ 0.71).
+
 
 
 ##  How to Reproduce
@@ -51,7 +60,7 @@ The dataset contains information about Airbnb listings, including:
 1. Clone the repository:
 
    ```bash
-   git clone https://github.com/sthefler/idsproject.git
+   git clone https://github.com/shtefler/idsproject.git
    ```
 
 2. Install the required Python libraries:
